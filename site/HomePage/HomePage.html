@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./styleHome.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPM32 Web</title>
+</head>
+<body>
+    <header>
+        <div class="title"><h1>MPM32 Web</h1></div>
+        <p>MPM32 Web - это образовательная веб-среда, предназначенная для <br>изучения возможностей программируемой консоли MPM32 <br> и освоения основ программирования на языке BASIC.</p>
+    </header>
+
+    <!-- Общий контейнер для расположения верхних блоков -->
+    <main class="boxes-container">
+        <!-- Учебные материалы -->
+        <div class="boxStudyMaterial">
+            <button type="button" class="StudyMaterial" data-target="#study-section">
+                <h2>Учебные материалы</h2>
+                <p>Были созданы индивидуально для нашего сайта, проверены и удостоверены Бобоевым Абдулбосидом Юсунфусовичем.</p>
+            </button>
+        </div>
+
+        <!-- Переход в терминал -->
+        <div class="boxToTerminal">
+            <a href="../Terminal/TerminalPage.html" class="transition" title="Перейти в терминал MPM32">
+                <img src="../image/Terminal.png" alt="Интерфейс терминала MPM32" class="terminal-img">
+                <div class="transition-overlay">
+                    <span>Открыть терминал →</span>
+                </div>
+            </a>
+        </div>
+
+        <!-- Возможности среды -->
+        <div class="boxEnvironmentCapabilities">
+            <button type="button" class="capabilities" data-target="#capabilities-section">
+                <h2>Возможности среды</h2>
+                <p>Всё, что может быть необходимо для изучения консоли и её функционала, - в одном окне браузера.</p>
+            </button>
+        </div>
+    </main>
+
+    <!-- Учебные материалы -->
+    <section id="study-section" class="content-section">
+        <h3>Учебные материалы</h3>
+        <div class="section-description">
+            <p>Курс был создан индивидуально для нашего сайта, проверен и удостоверен Бобоевым Абдулбосидом Юсунфусовичем.</p>
+        </div>
+        <div class="section-action-box">
+          <a href="../doc/studmaterial.pdf">
+            <button type="button" class="action-btn">
+                <span class="btn-main-text">StudyMaterial.PDF</span>
+            </button>
+            </a>
+        </div>
+    </section>
+
+    <!-- Возможности среды -->
+    <section id="capabilities-section" class="content-section">
+        <h3>Возможности среды</h3>
+        <div class="section-description">
+            <p>Всё необходимое для изучения консоли — в одном окне браузера.</p>
+        </div>
+
+        <div class="capabilities-grid">
+            <a href="../Terminal/TerminalPage.html" class="feature-card">
+                <h4>Работа через браузер</h4>
+                <p>Консоль доступна с любого компьютера — не нужно устанавливать специализированное ПО.</p>
+                <span class="feature-link">Открыть терминал</span>
+            </a>
+
+            <a href="../Terminal/TerminalPage.html" class="feature-card">
+                <h4>Встроенный терминал</h4>
+                <p>Отправка команд, выполнение BASIC-программ и получение ответов от консоли в реальном времени.</p>
+                <span class="feature-link">Попробовать</span>
+            </a>
+            <button type="button" class="feature-card" data-target="#study-section">
+                <h4>Учебные материалы</h4>
+                <p>Пошаговые уроки от первых команд PRINT до работы с памятью и портами ввода-вывода.</p>
+                <span class="feature-link">К урокам</span>
+            </button>
+        </div>
+    </section>
+
+    <script src="./scriptHome.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>МРМЗ-2 · Консоль</title>
+  <link rel="stylesheet" href="styleTerminal.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">M2</span>
+      <div>
+        <h1>МРМЗ-2</h1>
+        <p>Консоль и учебные материалы</p>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="Разделы">
+      <a class="nav-link" href="#console" data-section="console">Консоль</a>
+      <a class="nav-link" href="#editor" data-section="editor">Редактор</a>
+      <a class="nav-link" href="#learn" data-section="learn">Учебные материалы</a>
+    </nav>
+
+    <div class="device">
+      <div id="connection" class="connection" data-state="disconnected" role="status" aria-live="polite">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="connection-caption">Устройство:</span>
+        <strong id="connectionText">Не подключено</strong>
+        <span id="connectionDetail" class="connection-detail"></span>
+      </div>
+      <button id="connectBtn" class="btn primary" type="button">Подключить</button>
+    </div>
+  </header>
+
+  <main class="workspace" id="workspace">
+    <!-- Консоль -->
+    <section class="section" data-section="console" aria-labelledby="h-console">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 id="h-console">Консоль</h2>
+          <div class="panel-tools">
+            <label class="inline-field">
+              <span>Скорость</span>
+              <select id="baudSelect">
+                <option>1200</option>
+                <option>2400</option>
+                <option>4800</option>
+                <option selected>9600</option>
+                <option>19200</option>
+                <option>38400</option>
+                <option>57600</option>
+                <option>115200</option>
+              </select>
+            </label>
+            <button id="clearBtn" class="btn ghost" type="button">Очистить</button>
+          </div>
+        </div>
+
+        <div id="terminal" class="terminal">
+          <div id="output" class="output" role="log" aria-label="Вывод консоли"></div>
+          <form id="inputForm" class="input-line" autocomplete="off">
+            <label for="cmd" class="prompt">&gt;</label>
+            <input id="cmd" type="text" spellcheck="false" autocomplete="off" autocapitalize="off"
+                   placeholder="Команда для устройства или /help">
+          </form>
+        </div>
+
+        <p class="hint">
+          Команды с <kbd>/</kbd> выполняются в консоли, остальной текст уходит на устройство.
+          <kbd>↑</kbd><kbd>↓</kbd> — история, <kbd>Ctrl</kbd>+<kbd>L</kbd> — очистить.
+        </p>
+      </div>
+    </section>
+
+    <!-- Редактор (заглушка) -->
+    <section class="section" data-section="editor" aria-labelledby="h-editor" hidden>
+      <div class="panel">
+        <div class="panel-head"><h2 id="h-editor">Редактор BASIC-программ</h2></div>
+        <div class="panel-body">
+          <p>Раздел в разработке. Здесь будет редактор программ для МРМЗ-2.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Учебные материалы (заглушка) -->
+    <section class="section" data-section="learn" aria-labelledby="h-learn" hidden>
+      <div class="panel">
+        <div class="panel-head"><h2 id="h-learn">Учебные материалы</h2></div>
+        <div class="panel-body">
+          <ul class="cards">
+  <li class="card">
+    <h3>Учебный файл</h3>
+    <p>Документация и примеры команд для работы с МРМЗ-2.</p>
+    <div class="card-actions">
+      <a href="../doc/StudyMaterial.pdf" class="btn primary" download>Скачать файл</a>
+      <a href="../doc/StudyMaterial.pdf" class="btn ghost" target="_blank" rel="noopener">Открыть</a>
+    </div>
+  </li>
+</ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="scriptTerminal.js"></script>
+</body>
+</html>
