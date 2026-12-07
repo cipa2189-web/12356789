@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
 :root {
   --bg: #6b004b;            /* основной фон */
   --bg-2: #9e006f;          /* второстепенный фон */
@@ -13,7 +14,7 @@
   --error: #ffa0a0;
 
   --mono: "Cascadia Mono", "Consolas", "JetBrains Mono", "Courier New", monospace;
-  --sans: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+  --sans: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
 * {
@@ -38,7 +39,7 @@ body {
   overflow: hidden;
   font-family: var(--sans);
   color: var(--text);
-  background: var(--bg);
+  background: linear-gradient(165deg, #4a0034 0%, var(--bg) 55%, #3d0029 100%);
 }
 
 :focus-visible {

@@ -1,11 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap'); /* Manrope: русское начертание */
 html {
-    background-color: #6b004b;
+    background: linear-gradient(165deg, #4a0034 0%, #6b004b 55%, #3d0029 100%);
     scroll-behavior: smooth;
 }
 
 body {
     margin: 0;
-    font-family: sans-serif;
+    font-family: "Manrope", sans-serif;
     padding-bottom: 60px;
 }
 
