@@ -1,174 +1,62 @@
-/* ============================================================
-   MPM32 Web — главная страница
-   Фон: тёмная сливово-розовая аврора (градиенты + сетка + шум)
-   Шрифты: Unbounded (заголовки) / Manrope (текст) / JetBrains Mono
-   ============================================================ */
-
-:root {
-    --bg-deep: #1c0012;
-    --bg: #6b004b;
-    --bg-2: #9e006f;
-    --text: #ff8fdd;
-    --text-soft: #ffb8ea;
-    --text-white: #fff5fb;
-    --line: rgba(255, 143, 221, 0.35);
-    --line-soft: rgba(255, 143, 221, 0.18);
-    --shadow: 0 24px 60px rgba(20, 0, 12, 0.45);
-    --radius: 18px;
-
-    --font-display: "Unbounded", "Manrope", system-ui, sans-serif;
-    --font-body: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
-    --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
-}
-
 html {
+    background-color: #6b004b;
     scroll-behavior: smooth;
-    /* Глубокий градиент вместо плоского #6b004b */
-    background:
-        radial-gradient(1200px 700px at 85% -10%, rgba(255, 94, 196, 0.35), transparent 60%),
-        radial-gradient(1000px 650px at -10% 25%, rgba(168, 85, 247, 0.22), transparent 60%),
-        radial-gradient(900px 600px at 50% 115%, rgba(158, 0, 111, 0.5), transparent 60%),
-        linear-gradient(165deg, #2a0019 0%, #4a0034 38%, #6b004b 72%, #3d0029 100%);
-    background-attachment: fixed;
 }
 
 body {
     margin: 0;
+    font-family: sans-serif;
     padding-bottom: 60px;
-    font-family: var(--font-body);
-    color: var(--text);
-    position: relative;
-    isolation: isolate;
-    overflow-x: hidden;
-}
-
-/* --- Живой фон: светящиеся пятна-авроры + тонкая сетка + виньетка --- */
-body::before {
-    content: "";
-    position: fixed;
-    inset: -20%;
-    z-index: -1;
-    pointer-events: none;
-    background:
-        radial-gradient(520px 520px at 18% 22%, rgba(255, 94, 196, 0.38), transparent 65%),
-        radial-gradient(620px 620px at 82% 18%, rgba(168, 85, 247, 0.30), transparent 65%),
-        radial-gradient(560px 560px at 72% 82%, rgba(255, 143, 221, 0.26), transparent 65%),
-        radial-gradient(480px 480px at 12% 85%, rgba(158, 0, 111, 0.45), transparent 65%);
-    filter: blur(30px);
-    animation: aurora-drift 22s ease-in-out infinite alternate;
-}
-
-body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    /* сетка + шум + затемнение по краям */
-    background-image:
-        linear-gradient(rgba(255, 143, 221, 0.055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 143, 221, 0.055) 1px, transparent 1px),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"),
-        radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(10, 0, 6, 0.45) 100%);
-    background-size: 44px 44px, 44px 44px, 160px 160px, 100% 100%;
-    /* сетка мягко растворяется к центру */
-    -webkit-mask-image: radial-gradient(90% 80% at 50% 30%, black 30%, transparent 100%);
-    mask-image: radial-gradient(90% 80% at 50% 30%, black 30%, transparent 100%);
-}
-
-@keyframes aurora-drift {
-    from { transform: translate3d(-2%, -1%, 0) scale(1); }
-    to   { transform: translate3d(2%, 2%, 0) scale(1.08); }
 }
 
 header {
     font-size: 20px;
     text-align: center;
-    color: var(--text);
+    color: #ff8fdd;
     margin-bottom: 40px;
-    padding: 0 20px;
-}
-
-header p {
-    max-width: 760px;
-    margin: 18px auto 0;
-    font-size: 17px;
-    font-weight: 500;
-    line-height: 1.65;
-    color: var(--text-soft);
-    text-wrap: balance;
 }
 
 .title {
-    font-family: var(--font-display);
-    font-size: clamp(30px, 5vw, 52px);
-    font-weight: 800;
-    line-height: 1.15;
-    letter-spacing: 0.01em;
-    padding: 56px 20px 6px;
+    font-size: 32px;
+    padding: 40px 20px 10px;
     display: flex;
     justify-content: center;
     align-items: center;
-    color: var(--text-white);
-}
-
-.title h1 {
-    margin: 0;
-    /* градиентный текст: белый -> розовый */
-    background: linear-gradient(100deg, #ffffff 10%, #ffb8ea 45%, #ff5ec4 80%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 6px 24px rgba(255, 94, 196, 0.35));
+    color: #ff8fdd;
 }
 
 /* Верхние карточки */
 .boxes-container {
     display: flex;
     justify-content: center;
-    align-items: stretch;
+    align-items: center;
     gap: 30px;
     padding: 0 40px;
-    flex-wrap: wrap;
 }
 
 .boxStudyMaterial, .boxEnvironmentCapabilities {
-    flex: 1 1 280px;
+    flex: 1;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
 .boxToTerminal {
-    flex: 2 1 480px;
+    flex: 2;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
 .StudyMaterial, .transition, .capabilities, .action-btn, .feature-card {
+    background-color: #9e006f;
     font-family: inherit;
-    color: var(--text);
+    border: 4px solid #440e34;
+    color: #ff8fdd;
     cursor: pointer;
     text-decoration: none;
     box-sizing: border-box;
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, filter 0.3s ease;
-}
-
-/* Стеклянные карточки вместо плоских плашек */
-.StudyMaterial, .capabilities, .action-btn, .feature-card {
-    background: linear-gradient(160deg, rgba(158, 0, 111, 0.82), rgba(107, 0, 75, 0.88));
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-}
-
-.StudyMaterial:hover, .capabilities:hover, .action-btn:hover, .feature-card:hover {
-    border-color: rgba(255, 184, 234, 0.65);
-    box-shadow: 0 30px 70px rgba(20, 0, 12, 0.55), 0 0 0 1px rgba(255, 143, 221, 0.15), 0 0 34px rgba(255, 94, 196, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    filter: brightness(1.07);
+    transition: transform 0.3s ease;
 }
 
 .StudyMaterial, .capabilities, .action-btn {
@@ -181,27 +69,10 @@ header p {
 
 .StudyMaterial, .capabilities {
     font-size: 16px;
-    padding: 24px;
+    padding: 20px;
     height: 440px;
     width: 100%;
     max-width: 340px;
-}
-
-.StudyMaterial h2, .capabilities h2 {
-    font-family: var(--font-display);
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 1.3;
-    color: var(--text-white);
-    margin: 0 0 14px;
-}
-
-.StudyMaterial p, .capabilities p {
-    font-size: 15px;
-    font-weight: 500;
-    line-height: 1.6;
-    color: var(--text-soft);
-    margin: 0;
 }
 
 /* Центральный блок со скриншотом терминала */
@@ -216,14 +87,6 @@ header p {
     width: 100%;
     max-width: 960px;
     background-color: #2b001d;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-}
-
-.transition:hover {
-    border-color: rgba(255, 184, 234, 0.65);
-    box-shadow: 0 30px 70px rgba(20, 0, 12, 0.55), 0 0 34px rgba(255, 94, 196, 0.25);
 }
 
 .terminal-img {
@@ -232,18 +95,14 @@ header p {
     object-fit: cover;
     object-position: top left;
     display: block;
-    transition: filter 0.3s ease, transform 0.5s ease;
-}
-
-.transition:hover .terminal-img {
-    transform: scale(1.02);
+    transition: filter 0.3s ease;
 }
 
 /* Плашка перехода при наведении на скриншот */
 .transition-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(68, 14, 52, 0.35), rgba(43, 0, 29, 0.72));
+    background: rgba(68, 14, 52, 0.55);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -252,16 +111,13 @@ header p {
 }
 
 .transition-overlay span {
-    background: linear-gradient(160deg, #b8007f, #9e006f);
-    border: 1px solid rgba(255, 184, 234, 0.7);
+    background-color: #9e006f;
+    border: 3px solid #ff8fdd;
     color: #ffffff;
     padding: 16px 32px;
-    font-family: var(--font-display);
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    border-radius: 12px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    font-size: 22px;
+    font-weight: bold;
+    border-radius: 8px;
 }
 
 .transition:hover .transition-overlay {
@@ -274,25 +130,18 @@ header p {
     padding: 40px 40px 20px;
     display: flex;
     flex-direction: column;
-    color: var(--text);
+    color: #ff8fdd;
 }
 
 .content-section h3 {
-    font-family: var(--font-display);
-    font-size: clamp(20px, 3vw, 28px);
-    font-weight: 700;
-    color: var(--text-white);
     margin: 0 0 15px 0;
 }
 
 .section-description {
     padding-left: 20px;
     font-size: 16px;
-    font-weight: 500;
-    line-height: 1.6;
-    color: var(--text-soft);
+    color: #ff8fdd;
     margin-bottom: 25px;
-    border-left: 3px solid rgba(255, 94, 196, 0.55);
 }
 
 .section-action-box {
@@ -302,7 +151,7 @@ header p {
 }
 
 .action-btn {
-    border-radius: 14px;
+    border-radius: 6px;
     font-size: 16px;
     padding: 20px;
     height: 140px;
@@ -311,11 +160,8 @@ header p {
 }
 
 .btn-main-text {
-    font-family: var(--font-mono);
-    font-size: 26px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    color: var(--text-white);
+    font-size: 32px;
+    font-weight: bold;
 }
 
 /* Сетка и карточки "Возможности среды" */
@@ -334,7 +180,7 @@ header p {
     align-items: flex-start;
     text-align: left;
     padding: 28px 24px;
-    border-radius: var(--radius);
+    border-radius: 8px;
     min-height: 290px;
 }
 
@@ -344,32 +190,24 @@ header p {
 }
 
 .feature-card h4 {
-    font-family: var(--font-display);
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.35;
+    font-size: 18px;
+    font-weight: bold;
     margin: 0 0 14px 0;
     color: #ffffff;
 }
 
 .feature-card p {
     font-size: 14px;
-    font-weight: 500;
-    line-height: 1.6;
+    line-height: 1.55;
     margin: 0 0 24px 0;
-    color: var(--text-soft);
+    color: #ffb8ea;
 }
 
 .feature-link {
     margin-top: auto;
     font-size: 14px;
-    font-weight: 700;
+    font-weight: bold;
     color: #ffffff;
-}
-
-.feature-link::after {
-    content: " →";
-    color: var(--text);
 }
 
 @media (max-width: 1024px) {
@@ -379,36 +217,7 @@ header p {
 }
 
 @media (max-width: 600px) {
-    .boxes-container {
-        padding: 0 16px;
-        gap: 18px;
-    }
-
-    .StudyMaterial, .capabilities {
-        height: auto;
-        min-height: 220px;
-        max-width: none;
-    }
-
-    .transition {
-        height: 320px;
-    }
-
-    .content-section {
-        padding: 28px 16px 12px;
-    }
-
     .capabilities-grid {
         grid-template-columns: 1fr;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    body::before {
-        animation: none;
-    }
-
-    html {
-        scroll-behavior: auto;
     }
 }
